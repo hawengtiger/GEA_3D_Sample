@@ -13,7 +13,7 @@ public class WaveSpawner : MonoBehaviour
     int toSpawn = 0;              // 이번 웨이브에 남은 수
     float timer;
 
-    public int lastWave = 0;   // 0 이면 끝없음
+    public int lastWave = 0;   // 0 이면 무한모드로 가능
     
 
     void SpawnOne()
