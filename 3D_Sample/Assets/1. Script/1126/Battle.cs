@@ -1,3 +1,4 @@
+using System.Data.SqlTypes;
 using UnityEngine;
 
 public class Battle : MonoBehaviour
@@ -8,14 +9,44 @@ public class Battle : MonoBehaviour
     public int monsterHp = 80;
     public int monsterAttack = 25;
     public int monsterDefense = 5;
+
     void Attack(int turn, Fighter attacker, Fighter target)
     {
-        // 5. 작성
+        int damage = attacker.GetDamageTo(target);
+
+        target.TakeDamage(damage);
+
+        Debug.Log($"{turn} 턴 : {attacker.name}의 공격 {damage}, {target.name} 체력 {target.hp}");
     }
 
     [ContextMenu("전투")]
     void StartBattle()
     {
-        // 6. 작성
+        Fighter hero = new Fighter("용사", heroHp, heroAttack, heroDefense);
+        Fighter monster = new Fighter("슬라임", monsterHp, monsterAttack, monsterDefense);
+
+        int turn = 0;
+
+        while (true)
+        {
+            turn++;
+
+            Attack(turn, hero, monster);
+
+            if (monster.IsDead())
+            {
+                Debug.Log($"{hero.name} 승리 ({turn} 턴)");
+                break;
+            }
+
+            Attack(turn, monster, hero);
+
+            if (hero.IsDead())
+            {
+                Debug.Log($"{monster.name} 승리 ({turn} 턴)");
+                break;
+            }
+        }
+
     }
 }

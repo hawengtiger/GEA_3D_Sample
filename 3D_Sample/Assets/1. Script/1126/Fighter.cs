@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Fighter : MonoBehaviour
 {
-    public string name;
+    public string name = "";
     public int hp;
     public int attack;
     public int defense;
@@ -16,17 +16,35 @@ public class Fighter : MonoBehaviour
     }
     public int GetDamageTo(Fighter target)
     {
-        return 0;   // 2. 지우고 작성
+        int damage = attack;
+
+        if (attack > target.defense)
+        {
+            damage = damage - target.defense;
+        }
+        else
+        {
+            damage = 1;
+        }
+
+        return damage;
     }
 
     public void TakeDamage(int damage)
     {
-        // 3. 작성
+        hp = Mathf.Max(0, hp - damage);
     }
 
     public bool IsDead()
     {
-        return false;   // 4. 지우고 작성
+        if (hp <= 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }
 
