@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Item : MonoBehaviour
+public class Item
 {
-    private string name;
+    public string name;
 
     public virtual void Use()
     {
